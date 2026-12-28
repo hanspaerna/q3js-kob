@@ -91,16 +91,7 @@ function SidebarContents({onNavigate}: {onNavigate?: () => void}) {
 
     const serversResponse = useQuery({...getAllServersOptions()});
     const servers = serversResponse.data ?? [];
-    const serverCount = servers.length;
     const firstServer = servers[0];
-    const isOffline = serversResponse.isError;
-    const status = getStatus(isOffline, serversResponse.isPending);
-    const statusLabel = {
-        offline: "MASTER OFFLINE",
-        pending: "CHECKING...",
-        online: `${serverCount} SERVER${serverCount === 1 ? "" : "S"} LIVE`,
-    }[status];
-    const statusStyles = STATUS_STYLES[status];
 
     const normalizedName = name.trim();
     const profileHref = normalizedName.length > 0
@@ -218,14 +209,6 @@ function SidebarContents({onNavigate}: {onNavigate?: () => void}) {
 
             {/* Bottom */}
             <PwaInstallControl/>
-
-            <Badge
-                variant="outline"
-                className={`h-7 justify-start gap-2 px-2 text-xs ${statusStyles.badgeClassName}`}
-            >
-                <span className={`h-1.5 w-1.5 rounded-full shrink-0 ${statusStyles.dotClassName}`}/>
-                {statusLabel}
-            </Badge>
         </div>
     );
 }

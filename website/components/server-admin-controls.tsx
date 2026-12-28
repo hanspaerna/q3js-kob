@@ -78,7 +78,7 @@ export function ServerAdminControls({ host, port, fraglimit, timelimit, gametype
         }
     }, [cooldown, showToast]);
 
-    if (!hasManagerAccess(session?.user?.groups)) {
+    if (session === null) {
         return null;
     }
 
@@ -175,6 +175,11 @@ export function ServerAdminControls({ host, port, fraglimit, timelimit, gametype
 
     const sendKick = () => {
         if (!kickClientId.trim()) return;
+
+        if (!hasManagerAccess(session?.user?.groups)) {
+            return null;
+        }
+
         withCooldown(() => fetch('/api/rcon/kick', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -202,6 +207,11 @@ export function ServerAdminControls({ host, port, fraglimit, timelimit, gametype
 
     const sendChat = () => {
         if (!chatMessage.trim()) return;
+
+        if (!hasManagerAccess(session?.user?.groups)) {
+            return null;
+        }
+
         withCooldown(() => fetch('/api/rcon/say', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -212,6 +222,11 @@ export function ServerAdminControls({ host, port, fraglimit, timelimit, gametype
 
     const revealRconPassword = async () => {
         if (rconPassword !== null) return;
+
+        if (!hasManagerAccess(session?.user?.groups)) {
+            return null;
+        }
+
         try {
             const res = await fetch('/api/rcon/password');
             const data = await res.json();
@@ -443,27 +458,29 @@ export function ServerAdminControls({ host, port, fraglimit, timelimit, gametype
                             Kick all bots
                         </Button>
                     </div>
-                    <div className="flex items-center gap-1">
-                        <span className="text-xs text-muted-foreground mr-1">Kick:</span>
-                        <Input
-                            type="text"
-                            placeholder="id..."
-                            className="h-6 w-24 px-2 text-xs"
-                            value={kickClientId}
-                            onChange={(e) => setKickClientId(e.target.value)}
-                            onKeyDown={(e) => e.key === 'Enter' && sendKick()}
-                            disabled={cooldown}
-                        />
-                        <Button
-                            variant="outline"
-                            size="sm"
-                            className="h-6 px-2 text-xs"
-                            disabled={cooldown || !kickClientId.trim()}
-                            onClick={sendKick}
-                        >
-                            Kick
-                        </Button>
-                    </div>
+                    {(hasManagerAccess(session?.user?.groups)) && (
+                        <div className="flex items-center gap-1">
+                            <span className="text-xs text-muted-foreground mr-1">Kick:</span>
+                            <Input
+                                type="text"
+                                placeholder="id..."
+                                className="h-6 w-24 px-2 text-xs"
+                                value={kickClientId}
+                                onChange={(e) => setKickClientId(e.target.value)}
+                                onKeyDown={(e) => e.key === 'Enter' && sendKick()}
+                                disabled={cooldown}
+                            />
+                            <Button
+                                variant="outline"
+                                size="sm"
+                                className="h-6 px-2 text-xs"
+                                disabled={cooldown || !kickClientId.trim()}
+                                onClick={sendKick}
+                            >
+                                Kick
+                            </Button>
+                        </div>
+                    )}
                     <div className="flex items-center gap-1">
                         <span className="text-xs text-muted-foreground mr-1">Map:</span>
                         <Input
@@ -494,28 +511,30 @@ export function ServerAdminControls({ host, port, fraglimit, timelimit, gametype
                             Restart
                         </Button>
                     </div>
-                    <div className="flex items-center gap-1">
-                        <span className="text-xs text-muted-foreground mr-1">Chat:</span>
-                        <Input
-                            type="text"
-                            placeholder="Message..."
-                            className="h-6 w-48 px-2 text-xs"
-                            value={chatMessage}
-                            onChange={(e) => setChatMessage(e.target.value)}
-                            onKeyDown={(e) => e.key === 'Enter' && sendChat()}
-                            disabled={cooldown}
-                        />
-                        <Button
-                            variant="outline"
-                            size="sm"
-                            className="h-6 px-2 text-xs"
-                            disabled={cooldown || !chatMessage.trim()}
-                            onClick={sendChat}
-                        >
-                            Send
-                        </Button>
-                    </div>
-                    {rconPassword === null ? (
+                    {(hasManagerAccess(session?.user?.groups)) && (
+                        <div className="flex items-center gap-1">
+                            <span className="text-xs text-muted-foreground mr-1">Chat:</span>
+                            <Input
+                                type="text"
+                                placeholder="Message..."
+                                className="h-6 w-48 px-2 text-xs"
+                                value={chatMessage}
+                                onChange={(e) => setChatMessage(e.target.value)}
+                                onKeyDown={(e) => e.key === 'Enter' && sendChat()}
+                                disabled={cooldown}
+                            />
+                            <Button
+                                variant="outline"
+                                size="sm"
+                                className="h-6 px-2 text-xs"
+                                disabled={cooldown || !chatMessage.trim()}
+                                onClick={sendChat}
+                            >
+                                Send
+                            </Button>
+                        </div>
+                    )}
+                    {rconPassword === null && hasManagerAccess(session?.user?.groups) ? (
                         <div className="flex items-center gap-1">
                             <span className="text-xs text-muted-foreground mr-1">rcon/ref pass:</span>
                             <span
@@ -525,7 +544,7 @@ export function ServerAdminControls({ host, port, fraglimit, timelimit, gametype
                                 Click to reveal
                             </span>
                         </div>
-                    ) : (
+                    ) : hasManagerAccess(session?.user?.groups) && (
                         <div className="flex items-center gap-1">
                             <span className="text-xs text-muted-foreground mr-1">rcon/ref pass:</span>
                             <code

@@ -38,8 +38,6 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
             return groups.some((g) => ALLOWED_GROUPS.includes(g));
         },
         async jwt({ token, user, account, trigger }) {
-            const incomingRefreshToken = token.refreshToken as string | undefined;
-
             // Initial sign in
             if (account && user) {
                 token.groups = (user as any).groups;
@@ -61,10 +59,6 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
             if (expiresAt && now < expiresAt * 1000) {
                 return token;
             }
-
-            // Refresh the token
-            const refreshToken = token.refreshToken as string | undefined;
-            const requestId = Math.random().toString(36).slice(2, 8);
 
             try {
                 const response = await fetch(`${process.env.AUTH_ISSUER}/api/oidc/token`, {

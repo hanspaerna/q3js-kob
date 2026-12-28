@@ -16,7 +16,7 @@ type Props = {
 export function MapQueue({ host, port, currentMap, gamemode }: Props) {
     const { data: session } = useSession();
     const { showToast } = useToast();
-    const canSwitchMap = hasManagerAccess(session?.user?.groups);
+    const canSwitchMap = session !== null;
     const [maps, setMaps] = useState<string[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
