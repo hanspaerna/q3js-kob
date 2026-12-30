@@ -9,6 +9,7 @@ COPY master .
 RUN mvn clean package -Dnative -DskipTests
 
 
+
 FROM registry.access.redhat.com/ubi9/ubi-minimal:9.5
 
 EXPOSE 8080
