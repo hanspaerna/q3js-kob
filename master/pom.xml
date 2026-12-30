@@ -16,7 +16,7 @@
         <quarkus.platform.version>3.29.3</quarkus.platform.version>
         <skipITs>true</skipITs>
         <surefire-plugin.version>3.5.4</surefire-plugin.version>
-        <lombok.version>1.18.42</lombok.version>
+        <lombok.version>1.18.48</lombok.version>
         <jooq.version>3.20.10</jooq.version>
         <quarkiverse.jooq.version>2.1.0</quarkiverse.jooq.version>
         <flyway-maven-plugin.version>11.20.0</flyway-maven-plugin.version>
