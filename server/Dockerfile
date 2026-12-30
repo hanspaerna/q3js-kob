@@ -2,7 +2,7 @@ FROM node:20-trixie AS proxybuilder
 
 WORKDIR /
 COPY . .
-WORKDIR /server/proxy
+WORKDIR /proxy
 
 RUN npm install
 
@@ -20,7 +20,7 @@ RUN apt-get update && apt-get install -y \
 WORKDIR /
 COPY . .
 
-WORKDIR /server
+WORKDIR /
 RUN chmod +x build.sh && ./build.sh
 
 
@@ -31,14 +31,14 @@ RUN apt-get update && apt-get install -y \
     ca-certificates && \
     rm -rf /var/lib/apt/lists/*
 
-COPY --from=proxybuilder /server/proxy /proxy
+COPY --from=proxybuilder /proxy /proxy
 
-COPY --from=serverbuilder /server/build/Release /server
-COPY --from=serverbuilder /server/entrypoint.sh /server/entrypoint.sh
+COPY --from=serverbuilder /build/Release /
+COPY --from=serverbuilder /entrypoint.sh /entrypoint.sh
 
-WORKDIR /server
+WORKDIR /
 
-VOLUME ["/server/baseq3"]
+VOLUME ["/baseq3"]
 
 EXPOSE 27961
 EXPOSE 27960/udp
