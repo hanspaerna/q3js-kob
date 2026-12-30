@@ -1,0 +1,39 @@
+on:
+  push:
+    branches: [main]
+    paths:
+      - "master/**"
+      - "website/**"
+      - "tgbot/**"
+      - "server/**"
+  workflow_dispatch:
+
+jobs:
+  images:
+    runs-on: ci-image-general
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # we need a full commit history to compare diff; in case of performance issues, reduce to a few last commits instead
+
+      - name: Build changed images
+        env:
+          REGISTRY: git.vpn.tsal.al
+          BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          TAG=$(git rev-parse --short HEAD)
+          
+          for dir in master website tgbot server; do
+            if git cat-file -e "${BEFORE:-none}^{commit}" 2>/dev/null &&
+               git diff --quiet "$BEFORE" HEAD -- "$dir"; then
+              echo "Skipping $dir"
+              continue
+            fi
+            image="$REGISTRY/q3js-$dir"
+            buildctl --addr tcp://buildkitd:1234 build \
+              --frontend dockerfile.v0 \
+              --local context="$dir" \
+              --local dockerfile="$dir" \
+              --output "type=image,name=$image:$TAG,push=true,registry.insecure=true"
+          done
