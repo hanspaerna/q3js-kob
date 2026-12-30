@@ -25,6 +25,11 @@ jobs:
           TOKEN: ${{ secrets.REGISTRY_TOKEN }}
         run: |
           set -euo pipefail
+          
+          AUTH=$(printf '%s:%s' "$USER_NAME" "$TOKEN" | base64 -w0)
+          printf '{"auths":{"%s":{"auth":"%s"}}}' "$REGISTRY" "$AUTH" > ~/.docker/config.json
+          
+          
           TAG=$(git rev-parse --short HEAD)
           
           for dir in master website tgbot server; do
