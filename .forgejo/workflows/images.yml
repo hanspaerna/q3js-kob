@@ -29,12 +29,20 @@ jobs:
           AUTH=$(printf '%s:%s' "$USER_NAME" "$TOKEN" | base64 -w0)
           printf '{"auths":{"%s":{"auth":"%s"}}}' "$REGISTRY" "$AUTH" > ~/.docker/config.json
           
-          
           TAG=$(git rev-parse --short HEAD)
           
           for dir in master website tgbot server; do
+            context="$dir"
+            file_dir="$dir"
+            paths=("$dir")
+          
+            if [ "$dir" = server ]; then
+              context=.
+              paths+=(game)
+            fi
+            
             if git cat-file -e "${BEFORE:-none}^{commit}" 2>/dev/null &&
-               git diff --quiet "$BEFORE" HEAD -- "$dir"; then
+              git diff --quiet "$BEFORE" HEAD -- "${paths[@]}"; then
               echo "Skipping $dir"
               continue
             fi

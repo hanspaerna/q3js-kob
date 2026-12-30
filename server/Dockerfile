@@ -1,7 +1,7 @@
 FROM node:20-trixie AS proxybuilder
 
 WORKDIR /server/proxy
-COPY proxy/ .
+COPY server/proxy/ .
 
 RUN npm install
 
@@ -17,7 +17,9 @@ RUN apt-get update && apt-get install -y \
     rm -rf /var/lib/apt/lists/*
 
 WORKDIR /server
-COPY . .
+
+COPY game/ /game/
+COPY server/ .
 
 RUN chmod +x build.sh && ./build.sh
 
