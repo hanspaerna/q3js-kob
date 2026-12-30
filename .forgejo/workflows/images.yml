@@ -20,6 +20,9 @@ jobs:
         env:
           REGISTRY: git.vpn.tsal.al
           BEFORE: ${{ github.event.before }}
+          OWNER: yanumibaal
+          USER_NAME: yanumibaal
+          TOKEN: ${{ secrets.REGISTRY_TOKEN }}
         run: |
           set -euo pipefail
           TAG=$(git rev-parse --short HEAD)
@@ -30,7 +33,7 @@ jobs:
               echo "Skipping $dir"
               continue
             fi
-            image="$REGISTRY/q3js-$dir"
+            image="$REGISTRY/$OWNER/q3js-$dir"
             buildctl --addr tcp://buildkitd:1234 build \
               --frontend dockerfile.v0 \
               --local context=. \
