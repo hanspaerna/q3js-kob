@@ -4,7 +4,7 @@ WORKDIR /master
 
 RUN microdnf install -y maven
 
-COPY master .
+COPY . .
 
 RUN mvn clean package -Dnative -DskipTests
 
