@@ -1,13 +1,12 @@
 FROM node:20-trixie AS proxybuilder
 
-WORKDIR /
-COPY . .
 WORKDIR /server/proxy
+COPY proxy/ .
 
 RUN npm install
 
 
-FROM debian:latest AS serverbuilder
+FROM debian:trixie AS serverbuilder
 
 RUN apt-get update && apt-get install -y \
     build-essential \
@@ -17,10 +16,9 @@ RUN apt-get update && apt-get install -y \
     pkg-config && \
     rm -rf /var/lib/apt/lists/*
 
-WORKDIR /
+WORKDIR /server
 COPY . .
 
-WORKDIR /server
 RUN chmod +x build.sh && ./build.sh
 
 
