@@ -49,7 +49,7 @@ jobs:
             image="$REGISTRY/$OWNER/q3js-$dir"
             buildctl --addr tcp://buildkitd:1234 build \
               --frontend dockerfile.v0 \
-              --local context="$dir" \
-              --local dockerfile="$dir" \
+              --local context="$context" \
+              --local dockerfile="$file_dir" \
               --output "type=image,\"name=$image:$TAG,$image:latest\",push=true,registry.insecure=true"
           done
