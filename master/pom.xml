@@ -19,7 +19,7 @@
         <lombok.version>1.18.42</lombok.version>
         <jooq.version>3.20.10</jooq.version>
         <quarkiverse.jooq.version>2.1.0</quarkiverse.jooq.version>
-        <flyway-maven-plugin.version>11.20.0</flyway-maven-plugin.version>
+        <flyway-maven-plugin.version>11.20.3</flyway-maven-plugin.version>
         <flyway.url>jdbc:postgresql://localhost:5432/postgres</flyway.url>
         <flyway.user>postgres</flyway.user>
         <flyway.password>postgres</flyway.password>
