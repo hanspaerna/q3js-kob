@@ -43,5 +43,5 @@ jobs:
               --frontend dockerfile.v0 \
               --local context="$dir" \
               --local dockerfile="$dir" \
-              --output "type=image,name=$image:$TAG,push=true,registry.insecure=true"
+              --output "type=image,\"name=$image:$TAG,$image:latest\",push=true,registry.insecure=true"
           done
